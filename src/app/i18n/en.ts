@@ -13,7 +13,7 @@ const install = section(
 
 const content: Content = {
   tagline: 'Homemade point of view',
-  meta: 'Homemade Studio is an independent development team. Apps for money, notes, planning, reading and work, and custom software for clients.',
+  meta: 'Homemade Studio is an independent development team. Apps for money, notes, planning, Qur’an and hadith, and truck accounts, and custom software for clients.',
   skip: 'Skip to content',
   menu: 'Menu',
   close: 'Close',
@@ -42,7 +42,7 @@ const content: Content = {
   megabytes: 'MB',
   home: {
     title: 'We build software people use every day',
-    lead: 'Homemade Studio is an independent development team. We make our own apps for money, notes, planning, reading and work, and we build custom software for clients who know what they need.',
+    lead: 'Homemade Studio is an independent development team. We make our own apps for money, notes, planning, Qur’an and hadith, and truck accounts, and we build custom software for you.',
     seeProjects: 'See the projects',
     workWithUs: 'Work with us',
     howTitle: 'How we work',
@@ -145,11 +145,19 @@ const content: Content = {
         'We give detailed technical guidance once there is an agreement, not before.',
       ),
       pair(
-        'You know your business best.',
-        'We cannot guess what you have in mind, so describe who uses the product and what they must be able to do.',
+        'You know your project best.',
+        'We cannot guess what you have in mind, so tell us the details of your project.',
+      ),
+      pair(
+        'Description not clear yet?',
+        'We can hold working sessions with you to understand your project and write its description. Each session is paid, and we agree on its price beforehand.',
+      ),
+      pair(
+        'All our work is paid.',
+        'That includes consulting and planning your project, as well as development and changes. Each is priced by the amount of work it takes.',
       ),
     ],
-    detailTitle: 'How much detail?',
+    detailTitle: 'Your project’s details',
     weakTitle: 'Not enough to start',
     weak: '“I want an app for my restaurant, like the famous ones. How much?”',
     goodTitle: 'Clear enough to answer',

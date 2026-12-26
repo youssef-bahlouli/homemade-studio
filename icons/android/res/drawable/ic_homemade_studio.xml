@@ -1,0 +1,9 @@
+<!-- The full logo, for use inside an app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path android:fillColor="#FFD43B" android:pathData="M0,0h24v24H0z" />
+    <path android:fillColor="#0C0C0C" android:pathData="M6,5h4v5h4V5h4v14h-4v-5h-4v5H6z" />
+</vector>

@@ -3,6 +3,6 @@ export const STUDIO = {
   name: 'Homemade Studio',
   email: 'bahlouliyoussefby@gmail.com',
   /** WhatsApp Business number with its country code, digits only. Empty hides the WhatsApp button. */
-  whatsapp: '' as string,
+  whatsapp: '212634557418' as string,
   lead: 'Youssef Bahlouli',
 } as const;

@@ -27,6 +27,12 @@ open the site in that language.
 
 The public pages never mention how a product is built. Kotlib is the exception: its buyers need to know it is for Flutter.
 
+## Icons
+
+The logo is in `icons/`: the SVG for code and websites, PNGs from 16 to 1024 pixels, and `icons/android/res` for
+Android and Kotlin projects. Copy the contents of `res` into the app's `src/main/res`, then use `@mipmap/ic_launcher`
+as the app icon, or `painterResource(R.drawable.ic_homemade_studio)` in Compose.
+
 ## Downloads
 
 Each project has a folder in `downloads/` named after its `id`. Put its files there and run
