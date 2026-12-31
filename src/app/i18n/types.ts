@@ -23,9 +23,11 @@ export interface TitledText {
 export interface ProjectText {
   tagline: string;
   description: string;
+  /** The longer story, one string per paragraph. */
+  about: string[];
   priceNote?: string;
   connectionNote: string;
-  /** One description per screenshot. */
+  /** One visible caption per screenshot, in the order of `shots` in data/projects.ts. */
   shots: string[];
   features: TitledText[];
 }
@@ -80,6 +82,8 @@ export interface Content {
     download: string;
     soon: string;
     guide: string;
+    about: string;
+    gallery: string;
     glance: string;
     price: string;
     connection: string;
@@ -87,6 +91,12 @@ export interface Content {
     languages: string;
     version: string;
     does: string;
+    /** Under the price of every free app. */
+    freeNote: string;
+    /** Under the price of every paid app without its own priceNote. */
+    paidNote: string;
+    /** Changing an app for someone is separate paid work. */
+    custom: { title: string; text: string; action: string };
   };
   downloads: { title: string; lead: string; steps: string; soon: string };
   team: {
@@ -94,6 +104,7 @@ export interface Content {
     lead: string;
     leadTitle: string;
     leadText: string;
+    membersTitle: string;
     doTitle: string;
     do: TitledText[];
     valueTitle: string;

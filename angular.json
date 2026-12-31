@@ -52,6 +52,13 @@
               },
               {
                 "glob": "*/*.{apk,exe,msix,dmg,AppImage,deb,zip,pdf}",
+                "ignore": [
+                  "flousi/*",
+                  "notes/*",
+                  "check/*",
+                  "tranzit/*",
+                  "kotlib/*"
+                ],
                 "input": "downloads",
                 "output": "downloads"
               }

@@ -4,9 +4,9 @@ import { Content } from './types';
 export type Lang = 'en' | 'ar' | 'ary';
 
 export const LANGS: { id: Lang; label: string; dir: 'ltr' | 'rtl' }[] = [
-  { id: 'en', label: 'English', dir: 'ltr' },
-  { id: 'ar', label: 'العربية', dir: 'rtl' },
   { id: 'ary', label: 'الدارجة', dir: 'rtl' },
+  { id: 'ar', label: 'العربية', dir: 'rtl' },
+  { id: 'en', label: 'English', dir: 'ltr' },
 ];
 
 const LOADERS: Record<Lang, () => Promise<{ default: Content }>> = {
@@ -14,6 +14,9 @@ const LOADERS: Record<Lang, () => Promise<{ default: Content }>> = {
   ar: () => import('./ar'),
   ary: () => import('./ary'),
 };
+
+/** The site opens in Darija until the visitor chooses another language. */
+const MAIN: Lang = 'ary';
 
 const KEY = 'language';
 const known = (value: string | null | undefined) => LANGS.find((l) => l.id === value)?.id;
@@ -29,10 +32,10 @@ export class I18n {
   readonly t = computed(() => this.state()!.content);
   readonly rtl = computed(() => this.lang() !== 'en');
 
-  /** A link can choose the language with ?lang=ar, then the last choice counts, then the browser. */
+  /** A link can choose the language with ?lang=ar, then the last choice counts, then Darija. */
   init() {
     const fromLink = known(new URLSearchParams(location.search).get('lang'));
-    return this.use(fromLink ?? this.saved() ?? this.fromBrowser(), !!fromLink);
+    return this.use(fromLink ?? this.saved() ?? MAIN, !!fromLink);
   }
 
   async use(lang: Lang, remember = true) {
@@ -69,13 +72,5 @@ export class I18n {
     } catch {
       return undefined;
     }
-  }
-
-  private fromBrowser(): Lang {
-    for (const tag of navigator.languages ?? []) {
-      const match = known(tag.toLowerCase().split('-')[0]);
-      if (match) return match;
-    }
-    return 'en';
   }
 }

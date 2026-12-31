@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { downloadsFor } from '../data/downloads';
-import { Shot, projectById } from '../data/projects';
+import { Pricing, Shot, projectById } from '../data/projects';
 import { STUDIO } from '../data/studio';
 import { I18n } from '../i18n/i18n';
 import { FileList } from '../ui/file-list';
@@ -13,16 +13,16 @@ import { NotFound } from './not-found';
     @if (project(); as p) {
       @let words = t().projectText[p.id];
       @let labels = t().project;
-      <div class="hero">
+      <header class="hero">
+        <img class="icon" [src]="p.icon" alt="" width="128" height="128" />
         <div>
-          <img class="icon" [src]="p.icon" alt="" width="64" height="64" />
           <h1>
             <bdi>{{ p.name }}</bdi>
             @if (p.nativeName) {
               <span lang="ar">{{ p.nativeName }}</span>
             }
           </h1>
-          <p class="lead">{{ words.description }}</p>
+          <p class="tagline">{{ words.tagline }}</p>
           <div class="actions">
             @if (p.pricing === 'license') {
               <a class="btn" [href]="licenseMail()">{{ labels.askLicense }}</a>
@@ -34,12 +34,26 @@ import { NotFound } from './not-found';
             <a class="btn quiet" [routerLink]="['/docs', p.id]">{{ labels.guide }}</a>
           </div>
         </div>
-        <div class="shots">
-          @for (s of p.shots; track s.src; let i = $index) {
-            <img [src]="image(s)" [alt]="words.shots[i]" [width]="s.width" [height]="s.height" />
+      </header>
+
+      <div class="gallery" role="region" tabindex="0" [attr.aria-label]="labels.gallery">
+        @for (s of p.shots; track s.src; let i = $index) {
+          <figure>
+            <img [src]="image(s)" alt="" [width]="s.width" [height]="s.height" />
+            <figcaption>{{ words.shots[i] }}</figcaption>
+          </figure>
+        }
+      </div>
+
+      <section class="row">
+        <h2>{{ labels.about }}</h2>
+        <div class="about">
+          <p class="first">{{ words.description }}</p>
+          @for (paragraph of words.about; track paragraph) {
+            <p>{{ paragraph }}</p>
           }
         </div>
-      </div>
+      </section>
 
       <section class="row">
         <h2>{{ labels.glance }}</h2>
@@ -48,8 +62,8 @@ import { NotFound } from './not-found';
             <dt>{{ labels.price }}</dt>
             <dd>
               {{ t().pricing[p.pricing] }}
-              @if (words.priceNote) {
-                <small>{{ words.priceNote }}</small>
+              @if (priceNote(p.pricing, words.priceNote); as priceNote) {
+                <small>{{ priceNote }}</small>
               }
             </dd>
           </div>
@@ -92,35 +106,75 @@ import { NotFound } from './not-found';
           <app-file-list [projectId]="p.id" />
         </section>
       }
+
+      @if (p.id !== 'kotlib') {
+        <section class="row">
+          <h2>{{ labels.custom.title }}</h2>
+          <div class="about">
+            <p>{{ labels.custom.text }}</p>
+            <div>
+              <a class="btn quiet" routerLink="/work-with-us">{{ labels.custom.action }}</a>
+            </div>
+          </div>
+        </section>
+      }
     } @else {
       <app-not-found />
     }
   `,
   styles: `
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 48px;
+      display: flex;
       align-items: center;
+      gap: 32px;
     }
     .icon {
-      margin-bottom: 24px;
+      flex: none;
+      width: 128px;
+      height: 128px;
     }
     h1 span {
+      margin-inline-start: 0.35em;
       color: var(--text-3);
     }
-    .shots {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      padding: 40px 24px;
-      background: var(--surface);
+    .tagline {
+      margin-top: 12px;
+      font-size: 1.125rem;
     }
-    .shots img {
-      width: min(220px, 48%);
-      height: auto;
-      border-radius: 16px;
-      object-fit: contain;
+    .gallery {
+      display: flex;
+      gap: 32px;
+      margin-top: 48px;
+      padding: 40px 32px 28px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 32px;
+      background: var(--surface);
+      scrollbar-color: var(--line-strong) transparent;
+    }
+    figure {
+      flex: 0 0 240px;
+      margin: 0;
+      scroll-snap-align: start;
+    }
+    figure img {
+      width: 240px;
+      border-radius: 18px;
+    }
+    figcaption {
+      margin-top: 16px;
+      color: var(--text-2);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .about {
+      display: grid;
+      gap: 16px;
+      max-width: 66ch;
+    }
+    .about .first {
+      color: var(--text);
+      font-size: 1.125rem;
     }
     .soon {
       display: inline-flex;
@@ -155,9 +209,20 @@ import { NotFound } from './not-found';
       color: var(--text-3);
       font-size: 0.875rem;
     }
-    @media (max-width: 1080px) {
+    @media (max-width: 640px) {
       .hero {
-        grid-template-columns: minmax(0, 1fr);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+      }
+      .icon {
+        width: 96px;
+        height: 96px;
+      }
+      .gallery {
+        gap: 20px;
+        padding: 24px 20px 20px;
+        scroll-padding-inline: 20px;
       }
     }
     @media (max-width: 480px) {
@@ -178,6 +243,12 @@ export class ProjectPage {
     () =>
       `mailto:${STUDIO.email}?subject=${encodeURIComponent(`${this.t().project.licenseSubject} ${this.project()?.name}`)}`,
   );
+
+  protected priceNote(pricing: Pricing, own?: string) {
+    const labels = this.t().project;
+    if (pricing === 'free') return labels.freeNote;
+    return own ?? (pricing === 'license' ? labels.paidNote : undefined);
+  }
 
   protected image(shot: Shot) {
     return (this.i18n.rtl() && shot.arabic) || shot.src;

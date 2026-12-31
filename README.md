@@ -22,6 +22,7 @@ npm start        # serve the build, http://localhost:4300 (or PORT)
 | Icons and screenshots | `public/projects/` |
 | Colors and type | top of `src/styles.scss` |
 
+The site opens in Darija until the visitor chooses another language (`MAIN` in `src/app/i18n/i18n.ts`).
 A text missing from one language stops the build. Add `?lang=ar`, `?lang=ary` or `?lang=en` to a link to
 open the site in that language.
 
@@ -47,6 +48,12 @@ The files are ignored by git because they are too large for it. To publish them:
 3. Run `npm run build`. File names must be unique across projects.
 4. Upload the files: `gh release upload <tag> <files> --repo <owner>/<repo>`.
 5. Commit `downloads/manifest.json`. Deploys read it, since they do not have the files.
+
+### Paid apps
+
+A project with `pricing: 'license'` in `projects.ts` is sold. Its page and Downloads offer a license by email
+instead of the file. `angular.json` must list its folder under `ignore` for `downloads`; the build stops if it does not.
+Do not upload paid files to a public release: anyone with the link can download them.
 
 ## Deploy
 

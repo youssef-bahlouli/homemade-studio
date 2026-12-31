@@ -20,6 +20,17 @@ import { I18n } from '../i18n/i18n';
     </section>
 
     <section class="row">
+      <h2>{{ t().team.membersTitle }}</h2>
+      <div>
+        @for (member of studio.members; track member) {
+          <p class="name">
+            <bdi>{{ member }}</bdi>
+          </p>
+        }
+      </div>
+    </section>
+
+    <section class="row">
       <h2>{{ t().team.doTitle }}</h2>
       <div class="pairs">
         @for (item of t().team.do; track item) {

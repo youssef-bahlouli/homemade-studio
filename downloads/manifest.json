@@ -1,3 +1,14 @@
 {
-  "projects": {}
+  "projects": {
+    "tabayyano": [
+      {
+        "name": "Tabayyano-v1.0.3.apk",
+        "system": "Android",
+        "size": 21151594,
+        "updated": "2026-12-22T14:55:40.000Z",
+        "sha256": "b689e187d232f42246ef69d8dfc66ee0ec822ef43c6e98680ab7e6fb27be1b87",
+        "url": "https://github.com/youssef-bahlouli/homemade-studio/releases/download/apps-1/Tabayyano-v1.0.3.apk"
+      }
+    ]
+  }
 }

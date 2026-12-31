@@ -18,15 +18,19 @@ import { I18n } from '../i18n/i18n';
           loading="lazy"
         />
       </div>
-      <h3>
-        <img [src]="project().icon" alt="" width="28" height="28" />
-        <bdi>{{ project().name }}</bdi>
-        @if (project().nativeName; as native) {
-          <span lang="ar">{{ native }}</span>
-        }
-      </h3>
-      <p>{{ i18n.t().projectText[project().id].tagline }}</p>
-      <p class="meta">{{ meta() }}</p>
+      <div class="about">
+        <img [src]="project().icon" alt="" width="64" height="64" />
+        <div>
+          <h3>
+            <bdi>{{ project().name }}</bdi>
+            @if (project().nativeName; as native) {
+              <span lang="ar">{{ native }}</span>
+            }
+          </h3>
+          <p>{{ i18n.t().projectText[project().id].tagline }}</p>
+          <p class="meta">{{ meta() }}</p>
+        </div>
+      </div>
     </a>
   `,
   styles: `
@@ -53,11 +57,21 @@ import { I18n } from '../i18n/i18n';
     a:hover .shot {
       transform: translateY(-8px);
     }
+    .about {
+      display: flex;
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .about > img {
+      flex: none;
+      width: 64px;
+      height: 64px;
+    }
     h3 {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 16px 0 6px;
+      margin: 0 0 4px;
       font-size: 1.0625rem;
       font-weight: 600;
     }

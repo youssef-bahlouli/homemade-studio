@@ -1,6 +1,7 @@
 import { Content, list, note, pair, section, steps, text } from './types';
 
-const install = section(
+/** For free apps, downloaded from this site. */
+const installFree = section(
   'install',
   'Install',
   steps(
@@ -8,7 +9,19 @@ const install = section(
     'Open the file. If Android asks, allow installs from your browser or file manager.',
     'Tap Install, then open the app.',
   ),
-  note('If the project page says “Coming soon”, its file has not been published yet.'),
+  note('The app is free. Download it only from this site.'),
+);
+
+/** For apps sold with a license. */
+const install = section(
+  'install',
+  'Install',
+  steps(
+    'After you buy the app, download the Android file you receive.',
+    'Open the file. If Android asks, allow installs from your browser or file manager.',
+    'Tap Install, then open the app.',
+  ),
+  note('You need a paid license to use the app. Ask for one on the project page.'),
 );
 
 const content: Content = {
@@ -82,6 +95,8 @@ const content: Content = {
     download: 'Download',
     soon: 'Download coming soon',
     guide: 'Read the guide',
+    about: 'About',
+    gallery: 'Screenshots',
     glance: 'At a glance',
     price: 'Price',
     connection: 'Connection',
@@ -89,10 +104,17 @@ const content: Content = {
     languages: 'Languages',
     version: 'Version',
     does: 'What it does',
+    freeNote: 'The app is free. Improvements and custom versions are paid.',
+    paidNote: 'You need a paid license to use the app. Contact us for the price.',
+    custom: {
+      title: 'Want it made for you?',
+      text: 'If you want an improvement, a new feature or a version customized for you or your business, we do that too. It is paid work: send us a brief and we agree on the price before we start.',
+      action: 'Ask for a custom version',
+    },
   },
   downloads: {
     title: 'Downloads',
-    lead: 'Choose a project, then the file for your device. New to installing files on Android?',
+    lead: 'Download our free apps here. For the others, ask for a license and we send you the file. New to installing files on Android?',
     steps: 'Read the steps',
     soon: 'Coming soon.',
   },
@@ -102,6 +124,7 @@ const content: Content = {
     leadTitle: 'Lead',
     leadText:
       'Leads the studio and is responsible for its technical work: turning requirements into specifications, choosing how each product is built, and making sure what is delivered matches what was agreed.',
+    membersTitle: 'Team',
     doTitle: 'What we do',
     do: [
       pair('Mobile apps', 'Apps designed for the phone first, including the ones in our catalog.'),
@@ -154,7 +177,7 @@ const content: Content = {
       ),
       pair(
         'All our work is paid.',
-        'That includes consulting and planning your project, as well as development and changes. Each is priced by the amount of work it takes.',
+        'That includes consulting and planning your project, as well as development and changes. Each is priced by the amount of work it takes. Most of our own apps are sold with a license, and improvements or custom versions of any app are priced separately.',
       ),
     ],
     detailTitle: 'Your project’s details',
@@ -229,35 +252,51 @@ const content: Content = {
     flousi: {
       tagline: 'Know where your money is, and where it goes.',
       description:
-        'Flousi keeps your balance, expenses, income and bills in one place. Set money aside, plan what you want to buy, and see each month in clear charts.',
+        'Flousi shows how much money you really have. It brings your balance, expenses, income and bills together, and takes away what you have already set aside.',
+      about: [
+        'It follows your own month: count from the day your salary arrives, or choose any period. Log a coffee in seconds, group the costs of a trip, and note whether money was spent on you or on someone else.',
+        'Your data stays on your phone. The app has no account and does not use the internet, and it makes a backup every day.',
+      ],
       connectionNote: 'No account and no connection needed.',
       shots: [
-        'Flousi overview with the current balance and recent expenses',
-        'Flousi charts comparing expenses with the budget',
+        'Your balance, and what is really available',
+        'Spending against your budget, day by day',
+        'Purchases, bills and reserved money together',
+        'A budget for each event or project',
+        'Spending from one salary to the next',
       ],
       features: [
-        pair(
-          'Balance at a glance',
-          'See what you have, what is reserved and what is really available.',
-        ),
-        pair('Expenses and income', 'Record both in a single list, and reuse earlier entries.'),
-        pair('Bills', 'Keep recurring payments together so none is forgotten.'),
+        pair('Your real balance', 'See what you have, what is reserved and what you can spend.'),
+        pair('Quick expenses', 'Reuse earlier entries and ready-made ones, and undo a mistake.'),
+        pair('Income by type', 'Keep salary, freelance work and other income apart.'),
+        pair('Bills in parts', 'Record each payment and see what is still due.'),
         pair('To Buy', 'Plan purchases, then turn them into expenses when you pay.'),
         pair('Calculator', 'Budget an event or a project without touching your balance.'),
-        pair('Charts and PDF report', 'Compare spending with your budget and export a report.'),
+        pair('Charts and insights', 'See where the month went and compare it with your budget.'),
+        pair('Search and PDF report', 'Find any expense, and export a report of your month.'),
       ],
     },
     notes: {
       tagline: 'A notebook with room for everything.',
       description:
-        'Notes++ is a workspace for notes and a diary. Build pages from text, lists, images, files and audio, nest them inside each other, and lock the private ones.',
+        'Notes++ is one place for notes, plans and a diary. A page can hold text, to-do lists, photos, files and voice recordings.',
+      about: [
+        'Start with a quick note and sort it later. Pages go inside other pages as deep as you need, and tags, favorites and search bring them back.',
+        'Everything is stored on your own device, in a folder you can move, and you can export it whenever you want.',
+      ],
       connectionNote: 'Only the optional audio transcription needs one download, the first time.',
-      shots: ['Notes++ home with favorites, tags, recent pages and the page tree'],
+      shots: [
+        'Favorites, tags and recent pages on one screen',
+        'A page with text, lists and to-dos',
+        'Pick a block to add to the page',
+      ],
       features: [
         pair('Pages inside pages', 'Organize a subject the way you think about it.'),
-        pair('Rich blocks', 'Headings, to-dos, toggles, quotes, code, images and files.'),
-        pair('Audio notes', 'Record in a page and turn speech into text on your device.'),
-        pair('Locked archive', 'Put private pages behind a password.'),
+        pair('Rich blocks', 'Headings, to-dos, toggles, quotes, callouts, code and images.'),
+        pair('Quick notes', 'Write an idea down now; it waits for you in the Inbox.'),
+        pair('Voice to text', 'Record in a page and turn speech into text on your device.'),
+        pair('Files in place', 'Attach documents to a page and open them from there.'),
+        pair('Locked archive', 'Hide private pages behind a password inside the app.'),
         pair('Tags and search', 'Find a page by its words, its tag or your favorites.'),
         pair('Export', 'Take your pages with you as text files or a ZIP.'),
       ],
@@ -265,64 +304,105 @@ const content: Content = {
     check: {
       tagline: 'Your day and your week, in order.',
       description:
-        'Check brings tasks, goals and projects into one plan. It shows your day as a timeline next to prayer times, and reminds you even when the app is closed.',
+        'Check puts your tasks, goals and projects into one plan, and shows your day as a timeline next to prayer times.',
+      about: [
+        'Type a task the way you would say it, with a day and a time, and Check sets it up. Break big work into sub-tasks, repeat what comes back, and link each task to the goal it serves.',
+        'Reminders arrive even when the app is closed. A morning summary shows the day ahead, and a weekly one shows how far you got.',
+      ],
       connectionNote: 'Tasks work offline. Prayer times are refreshed online.',
       shots: [
-        'Check today screen with prayer times and the day schedule',
-        'Check week screen with weekly progress',
+        'The day ahead, with goals and prayer times',
+        'Tasks and prayers on one timeline',
+        'The week, with your progress',
+        'A project and how far it has come',
       ],
       features: [
         pair('Today', 'Timed tasks, prayers and overdue items on one timeline.'),
         pair('Week', 'Follow the week by day, as a schedule or as a log.'),
         pair('Quick add', 'Type “tomorrow 14:30 daily” and the task is ready.'),
-        pair('Goals and projects', 'Link tasks to what they are for, and watch progress.'),
-        pair('Sub-tasks and repeats', 'Break work down, and repeat it on the days you choose.'),
-        pair('Reminders', 'Notifications arrive even when the app is closed.'),
+        pair('Goals', 'Set a target, say why it matters, and watch progress.'),
+        pair('Projects', 'Keep features, issues and tasks of a project together.'),
+        pair(
+          'Sub-tasks and repeats',
+          'Three levels of sub-tasks, repeated on the days you choose.',
+        ),
+        pair('Prayer times', 'For your city, with a notification before or at each prayer.'),
+        pair('Backups and export', 'A daily backup, and your tasks as a file when you need them.'),
       ],
     },
     tabayyano: {
       tagline: 'Search the sources, and see the source.',
       description:
-        'Tabayyano searches the Qur’an and hadith in Arabic or English. Every result shows its reference, and its grade when the source gives one. It cites; it never issues a ruling.',
+        'Tabayyano searches the Qur’an and hadith in Arabic or English, and shows where every text comes from.',
+      about: [
+        'Each result carries its reference, and its grade with the scholar who gave it when the source provides one. Open a verse to read its translation and tafsir, or a hadith to read it in both languages.',
+        'It is made for people who want to check before they share. It cites the sources; it never issues a ruling.',
+      ],
       connectionNote: 'Downloaded hadith books work offline. Qur’an search needs internet.',
-      shots: ['Tabayyano library with hadith books downloaded for offline use'],
+      shots: [
+        'Search in Arabic or English',
+        'A hadith with its reference and both languages',
+        'Books to download and use offline',
+      ],
       features: [
         pair('One search', 'Verses and hadith appear together, each with its reference.'),
         pair('Grades', 'See the grade and the scholar who gave it, when available.'),
-        pair('Offline books', 'Download a hadith book once, then search it anywhere.'),
+        pair('Offline books', 'Download any of nine hadith books, then search it anywhere.'),
         pair('Arabic-aware', 'Diacritics and letter variants never hide a result.'),
+        pair('Verse details', 'Translation, tafsir and background on the surah.'),
+        pair('Verified hadith by topic', 'Browse by subject when you have no exact words.'),
         pair('Favorites and history', 'Return to a verse, a hadith or an earlier search.'),
-        pair('Investigations', 'Gather texts into a study and export it as a PDF.'),
+        pair('Investigations', 'Gather texts into a study, sort them into groups and export it.'),
       ],
     },
     tranzit: {
       tagline: 'What your truck earns, per month and per kilometer.',
       description:
-        'Tranzit is a ledger for one owner and one truck. Record payments, expenses and trips, and see your real profit for the month in Moroccan dirhams.',
-      priceNote: 'Every feature, with no limits.',
+        'Tranzit tells a truck owner whether the month made money. Record what comes in, what goes out and each trip, and see the real profit in Moroccan dirhams.',
+      about: [
+        'It is built for one owner and one truck, and for use on the road: large buttons, few steps, and suggestions from what you entered before.',
+        'Every trip shows what it earned and what it cost, so you know which routes and which clients are worth it. Your figures stay on your phone.',
+      ],
       connectionNote: 'No account and no connection needed.',
-      shots: ['Tranzit month screen with net profit and expenses by category'],
+      shots: [
+        'Profit for the month and per kilometer',
+        'Every payment and expense, by day',
+        'What each trip earned and cost',
+      ],
       features: [
         pair('The month at a glance', 'Money in, money out, and a clear profit or loss.'),
         pair('Per kilometer', 'Cost, income and profit for every kilometer driven.'),
         pair('Entries', 'Payments and expenses by day, with invoice references.'),
         pair('Trips', 'See what each haul earned and what it cost.'),
-        pair('Categories', 'Know how much goes to fuel, tolls or repairs.'),
+        pair('Clients', 'See who pays the most and who brings the most profit.'),
+        pair('Payment terms', 'Note when a client should pay, and see what is overdue.'),
+        pair('Categories', 'Know how much goes to fuel, tolls, repairs or the driver.'),
         pair('Backup', 'Back up inside the app and restore the latest copy.'),
       ],
     },
     kotlib: {
       tagline: 'The design system behind our own apps.',
       description:
-        'Kotlib is the kit we use to give our apps one consistent look. Teams building with Flutter get ready-made screens, controls and themes, in light and dark, English and Arabic.',
+        'Kotlib is the design system our own apps are built on. Teams using Flutter get ready-made screens, controls and themes that already work together.',
+      about: [
+        'Choose your colors and shapes once, and every screen follows, in light and dark, in English and Arabic. The parts go from single buttons to complete settings pages, so a new app starts with its look already done.',
+        'It comes with a live gallery to try each part and a guide for buyers. Five of our apps use it every day.',
+      ],
       priceNote: 'Contact us for a license.',
       connectionNote: 'Becomes part of your own app.',
-      shots: ['Kotlib gallery showing its colors and type'],
+      shots: [
+        'Colors, type and spacing in one place',
+        'The same screen in another brand color',
+        'Dialogs, sheets and pickers',
+        'The built-in emoji picker',
+      ],
       features: [
         pair('40+ components', 'Cards, lists, sheets, dialogs, an emoji picker and more.'),
         pair('Your brand', 'Set your colors and shapes once and every screen follows.'),
         pair('Light and dark', 'Both themes are designed together.'),
         pair('Right to left', 'Arabic layouts are built in.'),
+        pair('Forms and choices', 'Fields, pickers and multi-select, ready to use.'),
+        pair('Ready pages', 'Settings pages and an animated opening screen.'),
         pair('Live gallery', 'Try every component before you use it.'),
         pair('Proven', 'Five of our own apps are built on it.'),
       ],
@@ -361,13 +441,13 @@ const content: Content = {
     },
     'install-android': {
       title: 'Install on Android',
-      intro: 'Our Android apps are installed from a file you download here.',
+      intro: 'Our Android apps are installed from a file: download it here if the app is free, or use the one you receive with your license.',
       sections: [
         section(
           'steps',
           'Steps',
           steps(
-            'On your phone, open Downloads and choose the app.',
+            'On your phone, download the app file: from Downloads if it is free, or from the message we sent you if you bought a license.',
             'When the download ends, open the file.',
             'If Android blocks it, open the settings it offers and allow installs from that app, then go back.',
             'Tap Install.',
@@ -387,6 +467,7 @@ const content: Content = {
           list(
             '“App not installed” often means an older copy came from a different source. Back up your data before removing that copy.',
             'Check that your phone has enough free space.',
+            'The files are for 64-bit phones, which covers most phones of recent years. They do not run on older 32-bit phones.',
             'If the download was interrupted, delete the file and download it again.',
           ),
         ),
@@ -490,7 +571,7 @@ const content: Content = {
       title: 'Tabayyano',
       intro: 'Search the Qur’an and hadith, with the source of every result.',
       sections: [
-        install,
+        installFree,
         section(
           'first-steps',
           'First steps',

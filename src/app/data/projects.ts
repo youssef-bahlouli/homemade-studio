@@ -26,11 +26,19 @@ export interface Project {
   version: string;
 }
 
-const shot = (name: string, width = 640, height = 1421, arabic = false): Shot => ({
-  src: `/projects/${name}.webp`,
-  width,
+/** Both languages by default: name-en.webp and name-ar.webp. */
+const shot = (name: string, height = 1421): Shot => ({
+  src: `/projects/${name}-en.webp`,
+  width: 640,
   height,
-  arabic: arabic ? `/projects/${name}-ar.webp` : undefined,
+  arabic: `/projects/${name}-ar.webp`,
+});
+
+/** One picture for every language. */
+const single = (name: string, height: number): Shot => ({
+  src: `/projects/${name}.webp`,
+  width: 640,
+  height,
 });
 
 export const PROJECTS: Project[] = [
@@ -39,8 +47,14 @@ export const PROJECTS: Project[] = [
     name: 'Flousi',
     nativeName: 'فلوسي',
     icon: '/projects/flousi-icon.webp',
-    shots: [shot('flousi-1'), shot('flousi-2')],
-    pricing: 'tba',
+    shots: [
+      shot('flousi-home'),
+      shot('flousi-stats'),
+      shot('flousi-planned'),
+      shot('flousi-calc'),
+      shot('flousi-income'),
+    ],
+    pricing: 'license',
     connection: 'offline',
     runsOn: ['Android', 'Windows', 'Web'],
     languages: ['English', 'Arabic'],
@@ -50,8 +64,8 @@ export const PROJECTS: Project[] = [
     id: 'notes',
     name: 'Notes++',
     icon: '/projects/notes-icon.webp',
-    shots: [shot('notes-1')],
-    pricing: 'tba',
+    shots: [shot('notes-home'), shot('notes-page'), shot('notes-insert')],
+    pricing: 'license',
     connection: 'offline',
     runsOn: ['Android', 'Windows', 'Web'],
     languages: ['English', 'Arabic'],
@@ -61,8 +75,8 @@ export const PROJECTS: Project[] = [
     id: 'check',
     name: 'Check',
     icon: '/projects/check-icon.webp',
-    shots: [shot('check-1'), shot('check-2')],
-    pricing: 'tba',
+    shots: [shot('check-today'), shot('check-timeline'), shot('check-week'), shot('check-project')],
+    pricing: 'license',
     connection: 'both',
     runsOn: ['Android'],
     languages: ['English', 'Arabic'],
@@ -73,19 +87,23 @@ export const PROJECTS: Project[] = [
     name: 'Tabayyano',
     nativeName: 'تبيّنوا',
     icon: '/projects/tabayyano-icon.webp',
-    shots: [shot('tabayyano-1', 640, 1351)],
-    pricing: 'tba',
+    shots: [shot('tabayyano-search'), shot('tabayyano-hadith'), shot('tabayyano-browse')],
+    pricing: 'free',
     connection: 'both',
     runsOn: ['Android'],
     languages: ['Arabic', 'English'],
-    version: '1.0.4',
+    version: '1.0.3',
   },
   {
     id: 'tranzit',
     name: 'Tranzit',
     icon: '/projects/tranzit-icon.webp',
-    shots: [shot('tranzit-1', 390, 844, true)],
-    pricing: 'free',
+    shots: [
+      shot('tranzit-month', 1385),
+      shot('tranzit-entries', 1385),
+      shot('tranzit-trips', 1385),
+    ],
+    pricing: 'license',
     connection: 'offline',
     runsOn: ['Android'],
     languages: ['English', 'Arabic'],
@@ -95,7 +113,12 @@ export const PROJECTS: Project[] = [
     id: 'kotlib',
     name: 'Kotlib',
     icon: '/projects/kotlib-icon.svg',
-    shots: [shot('kotlib-1', 640, 1398, true)],
+    shots: [
+      shot('kotlib-tokens', 1398),
+      single('kotlib-brand', 1398),
+      single('kotlib-overlays', 1398),
+      single('kotlib-emoji', 1398),
+    ],
     pricing: 'license',
     connection: 'offline',
     runsOn: ['Android', 'iOS', 'Web', 'Windows', 'macOS', 'Linux'],
